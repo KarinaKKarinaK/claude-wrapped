@@ -22,23 +22,23 @@ Python 3 is the only requirement.
 
 ## Data format
 
-Every section is optional. Leave one out and its slide disappears.
+Nine slides, each a bento grid of cards. Every section is optional: leave one out and its slide disappears.
 
 | Key | Slide |
 |---|---|
 | `name`, `year` | Used throughout |
-| `intro` | Title slide (`subtitle`, `marquee` words) |
-| `total` | Conversation count (`count`, `suffix`, `caption`, `footnote`) |
-| `topGenre` | Your top genre (`name`, `blurb`, `subgenres`, `footnote`) |
-| `categories` | Ranked bars (`label`, `pct`) plus `categoriesFootnote` |
-| `prompts` | Top 5 prompts (`title`, `note`) |
-| `treatment` | How you treated Claude (`headline`, `intro`, `quotes`, `stats`) |
-| `rightMoment` | A time you corrected Claude (`title`, `body`, `extra`, `footnote`) |
-| `places` | Passport chips (`list`, `next`, `signature`) |
-| `focus` | Courses or projects (`kicker`, `title`, `items`, `footnote`) |
-| `moments` | Highlights (`title`, `note`) |
-| `lateNight` | After-hours slide (`big`, `title`, `body`, `footnote`) |
-| `personality` | Your personality (`name`, `blurb`, `stats`) |
-| `summary`, `outro` | Final share card |
+| `intro` | Rolling words (`lead`, `words`) |
+| `numbers` | `hero` stat plus 4 or 6 `items` (`value`, `label`) |
+| `topics` | `top` genre (`name`, `stat`, `note`) plus `categories` (`label`, `pct`) |
+| `prompts`, `words` | Top 5 prompts, plus `loved` / `banned` words |
+| `treatment` | `headline`, `quotes`, 4 `stats`, `right` (a time you corrected Claude) |
+| `observations` | Up to 4 short cards (`title`, `body`) |
+| `timeline`, `places` | Months (`month`, `text`), plus a passport (`list`, `next`) |
+| `personality` | `name`, `blurb`, `traits` |
+| `summary`, `share`, `outro` | Downloadable poster: top lists, 4 `tiles`, `tagline`, `disclaimer` |
 
-String values may contain simple HTML (`<b>`, `<br>`, `&shy;`). Stat colors can be `violet`, `pink`, `teal`, `orange`, `lime`, `yellow`, `blue` or `red`.
+Numbers roll like an odometer. Values that aren't numbers ("Rare", "??") scramble in instead. The last slide draws a 1080×1920 poster you can save as a PNG, share (on mobile) or copy as text.
+
+Keep text short: each card holds a few words, not paragraphs. Strings may contain simple HTML (`<b>`, `&amp;`).
+
+Fonts (Geist, Geist Mono, Instrument Serif) load from Google Fonts. Offline, it falls back to system fonts.

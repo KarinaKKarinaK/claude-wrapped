@@ -2,98 +2,53 @@
   "name": "Alex",
   "year": 2026,
   "intro": {
-    "subtitle": "A thesis, a job hunt, two cities and one assistant along for the ride. Let's see how it went.",
-    "marquee": ["THESIS", "JOB HUNT", "SIDE PROJECT", "MARATHON"]
+    "lead": "Your 2026 with Claude was",
+    "words": ["Curious.", "Stubborn.", "Caffeinated.", "Finished.", "Wrapped."]
   },
-  "total": {
-    "kicker": "This year",
-    "count": 240,
-    "suffix": "",
-    "caption": "From a panicked January email to your supervisor to a December packing list. That's almost five chats a week.",
-    "footnote": "Busiest month: May, the thesis deadline month."
-  },
-  "topGenre": {
-    "name": "Debug&shy;ging.",
-    "blurb": "About <b>1 in 3</b> chats started with a stack trace and the words “why”.",
-    "subgenres": ["it worked yesterday", "explain like I'm tired", "just give me the fix"],
-    "footnote": "Most common culprit: a missing await."
-  },
-  "categories": [
-    {"label": "Code &amp; debugging", "pct": 33},
-    {"label": "Thesis writing", "pct": 21},
-    {"label": "Job applications", "pct": 15},
-    {"label": "Cooking", "pct": 11},
-    {"label": "Training plans", "pct": 9},
-    {"label": "Trip planning", "pct": 6}
-  ],
-  "categoriesFootnote": "Shares are estimates from your chat history.",
-  "prompts": [
-    {"title": "“why is this happening”", "note": "Usually at 1am."},
-    {"title": "“make it sound less AI”", "note": "Fair."},
-    {"title": "“what can I cook with this”", "note": "Eggs, rice, one sad pepper."},
-    {"title": "“shorter”", "note": "Always shorter."},
-    {"title": "“explain it simply”", "note": "Then: “simpler”."}
-  ],
-  "treatment": {
-    "headline": "Polite. Patient. Mostly.",
-    "intro": "Your signature moves:",
-    "quotes": ["pls", "ok but why", "nvm fixed it"],
-    "stats": [
-      {"value": "37", "label": "thank-yous", "color": "violet"},
-      {"value": "12", "label": "times you fixed it yourself before I answered", "color": "pink"},
-      {"value": "0", "label": "times you were rude", "color": "teal"},
-      {"value": "“hm”", "label": "your way of saying “not convinced”", "color": "orange"}
-    ],
-    "footnote": "A good working relationship."
-  },
-  "rightMoment": {
-    "title": "It was<br>the cache.",
-    "body": "I blamed your code three times. You cleared the cache and it worked.",
-    "extra": "You also caught a wrong date in your cover letter that I'd missed.",
-    "footnote": "Lesson learned: try turning it off and on again."
-  },
-  "places": {
-    "list": ["Lisbon", "Porto", "Berlin", "Copenhagen"],
-    "next": "Tokyo, next",
-    "signature": "<b>Your travel signature:</b> one museum, three bakeries, zero tourist traps."
-  },
-  "focus": {
-    "kicker": "Your main projects",
-    "title": "What you built",
+  "numbers": {
+    "hero": {"value": "240", "label": "conversations this year"},
     "items": [
-      {"title": "Master's thesis", "note": "Graph neural networks for traffic forecasting."},
-      {"title": "Portfolio site", "note": "Rebuilt twice."},
-      {"title": "Marathon plan", "note": "16 weeks, one injury scare."}
-    ],
-    "footnote": ""
-  },
-  "moments": [
-    {"title": "Thesis submitted", "note": "Two hours before the deadline."},
-    {"title": "First job offer", "note": "And a salary negotiation script."},
-    {"title": "Sub-4 marathon", "note": "Pacing plan held."}
-  ],
-  "lateNight": {
-    "big": "2am",
-    "title": "was your power hour.",
-    "body": "Most of your debugging happened after midnight.",
-    "footnote": ""
-  },
-  "personality": {
-    "name": "The<br>Tinkerer.",
-    "blurb": "You poke at things until they make sense, then you build something with them.",
-    "stats": [
-      {"value": "3", "label": "big projects shipped"},
-      {"value": "2", "label": "languages you had me write in"},
-      {"value": "1", "label": "thesis, finally done"},
-      {"value": "∞", "label": "stack traces"}
+      {"value": "4", "label": "cities"},
+      {"value": "3", "label": "projects shipped"},
+      {"value": "16", "label": "weeks of training"},
+      {"value": "1", "label": "thesis"}
     ]
   },
-  "summary": {
-    "prompts": ["why", "less AI", "cook this", "shorter", "simpler"],
-    "genres": ["Debugging", "Thesis", "Applications", "Cooking", "Training"]
+  "topics": {
+    "top": {"name": "Debugging", "stat": "1 in 3", "note": "chats started with a stack trace"},
+    "categories": [
+      {"label": "Code", "pct": 33},
+      {"label": "Thesis", "pct": 21},
+      {"label": "Job hunt", "pct": 15},
+      {"label": "Cooking", "pct": 11}
+    ]
   },
-  "outro": {
-    "text": "Next up: a new job and Tokyo. See you there.",
-    "disclaimer": "Example data. Replace it with your own."
-  }
+  "prompts": ["why is this happening", "less AI", "what can I cook", "shorter", "simpler"],
+  "words": {"loved": ["simpler", "shorter"], "banned": ["delve", "leverage"]},
+  "treatment": {
+    "headline": "Polite. Patient. Mostly.",
+    "quotes": ["pls", "ok but why", "nvm fixed it"],
+    "stats": [
+      {"value": "37", "label": "thank-yous"},
+      {"value": "0", "label": "rude moments"},
+      {"value": "12", "label": "fixed it yourself"},
+      {"value": "2am", "label": "power hour"}
+    ],
+    "right": {"title": "It was the cache.", "note": "I blamed your code three times."}
+  },
+  "observations": [
+    {"title": "You debug by talking.", "body": "Half your fixes came mid-explanation."},
+    {"title": "You finish things.", "body": "Thesis, marathon, portfolio. Shipped."}
+  ],
+  "timeline": [
+    {"month": "Jan", "text": "Thesis approved"},
+    {"month": "May", "text": "Thesis submitted"},
+    {"month": "Oct", "text": "Sub-4 marathon"},
+    {"month": "Dec", "text": "First job offer"}
+  ],
+  "places": {"list": ["Lisbon", "Porto", "Berlin", "Copenhagen"], "next": "Tokyo"},
+  "personality": {"name": "The Tinkerer", "blurb": "You poke at things until they make sense.", "traits": ["3 projects", "2 languages"]},
+  "summary": {"prompts": ["why", "less AI", "cook this", "shorter", "simpler"], "genres": ["Debugging", "Thesis", "Job hunt", "Cooking", "Training"]},
+  "share": {"tiles": [{"value": "240", "label": "conversations"}, {"value": "4", "label": "cities"}, {"value": "3", "label": "projects"}, {"value": "1", "label": "thesis"}], "tagline": "Next up: Tokyo."},
+  "outro": {"disclaimer": "Example data. Replace it with your own."}
 }

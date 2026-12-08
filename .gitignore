@@ -1,0 +1,13 @@
+# Personal data stays on your machine: only the example is committed.
+data/*
+!data/example.json
+
+# Built files (they contain your data)
+out/
+
+# Anything you mark as private
+*.private.*
+private/
+
+.DS_Store
+__pycache__/

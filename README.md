@@ -22,23 +22,25 @@ Python 3 is the only requirement.
 
 ## Data format
 
-Nine slides, each a bento grid of cards. Every section is optional: leave one out and its slide disappears.
+Nine slides, each a grid of cards. Every section is optional: leave one out and its slide disappears.
 
 | Key | Slide |
 |---|---|
 | `name`, `year` | Used throughout |
 | `intro` | Rolling words (`lead`, `words`) |
-| `numbers` | `hero` stat plus 4 or 6 `items` (`value`, `label`) |
-| `topics` | `top` genre (`name`, `stat`, `note`) plus `categories` (`label`, `pct`) |
-| `prompts`, `words` | Top 5 prompts, plus `loved` / `banned` words |
-| `treatment` | `headline`, `quotes`, 4 `stats`, `right` (a time you corrected Claude) |
-| `observations` | Up to 4 short cards (`title`, `body`) |
-| `timeline`, `places` | Months (`month`, `text`), plus a passport (`list`, `next`) |
-| `personality` | `name`, `blurb`, `traits` |
-| `summary`, `share`, `outro` | Downloadable poster: top lists, 4 `tiles`, `tagline`, `disclaimer` |
+| `activity` | Heatmap and stats. `days` maps `YYYY-MM-DD` to a chat count, and `hours` is 24 counts by hour. Totals, active days, the longest streak, the busiest day, the peak hour and late-night chats are all calculated from these. |
+| `numbers` | Irregular grid: `items` with `value`, `label`, optional `sub`, plus a width `w` (1 to 6), height `h` in rows, and `tone` |
+| `topics` | `top` genre, `categories` (`label`, `pct`) and an optional `extra` card |
+| `prompts`, `words` | Top 5 prompts, plus `loved`, `banned` and `languages` |
+| `treatment` | `headline`, `quotes`, 4 `stats`, plus `right` for a time you corrected Claude |
+| `observations` | Up to 5 cards (`title`, `body`) |
+| `timeline`, `places` | Months (`month`, `text`), plus `list` and `next` |
+| `personality`, `summary`, `share`, `outro` | The downloadable poster |
 
-Numbers roll like an odometer. Values that aren't numbers ("Rare", "??") scramble in instead. The last slide draws a 1080×1920 poster you can save as a PNG, share (on mobile) or copy as text.
+Tones: `red`, `paper`, `velvet`, `pink`, `navy`, `burg`, `black`.
 
-Keep text short: each card holds a few words, not paragraphs. Strings may contain simple HTML (`<b>`, `&amp;`).
+Any string can use computed values: `{total}`, `{activeDays}`, `{span}`, `{streak}`, `{busiestCount}`, `{peakHour}`, `{late}`.
 
-Fonts (Geist, Geist Mono, Instrument Serif) load from Google Fonts. Offline, it falls back to system fonts.
+Numbers roll like an odometer. Values that aren't numbers ("Rare", "??") scramble in instead. The last slide draws a 1080×1920 poster you can save as a PNG, share from a phone, or copy as text. The layout is a fixed 440×880 that scales to fit any screen.
+
+Fonts (Geist, Geist Mono) load from Google Fonts. Offline, the page falls back to system fonts.

@@ -6,135 +6,152 @@
 <title>Claude Wrapped</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700;800;900&family=Geist+Mono:wght@500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700;800&family=Geist+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --sans:"Geist","Helvetica Neue",Helvetica,Arial,system-ui,sans-serif;
     --mono:"Geist Mono","SF Mono",ui-monospace,Menlo,monospace;
-    --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
-    --bg:#070707; --card:#161616; --line:rgba(255,255,255,.09);
-    --white:#f5f3ee; --dim:#8a8a8a;
-    --red:#e8291c; --pink:#f6c3cf;
-    --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.95' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+    --bg:#080808; --white:#f3f0ea; --dim:#8b8b86;
+    --red:#e5261b; --paper:#ece7dc; --velvet:#123b2e; --pink:#f4c2cd; --navy:#17286b; --burg:#6b1430; --black:#161616;
+    --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html,body{height:100%;background:#000;color:var(--white);font-family:var(--sans);overflow:hidden;-webkit-font-smoothing:antialiased;user-select:none}
   .stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-  .phone{position:relative;width:min(440px,100vw);height:min(880px,100dvh);overflow:hidden;isolation:isolate;background:var(--bg);
-    border-radius:clamp(0px,(100vw - 460px)*99,30px);box-shadow:0 30px 90px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
+  .phone{flex:none;position:relative;width:440px;height:880px;overflow:hidden;isolation:isolate;background:var(--bg);border-radius:30px;
+    transform:scale(var(--s,1));box-shadow:0 30px 90px rgba(0,0,0,.8)}
 
-  /* grain over everything */
-  .grain{position:absolute;inset:-60%;pointer-events:none;z-index:15;opacity:.17;mix-blend-mode:overlay;background-image:var(--noise);animation:grain 1s steps(6) infinite}
-  .grain2{position:absolute;inset:-60%;pointer-events:none;z-index:15;opacity:.07;background-image:var(--noise);animation:grain 1.3s steps(5) infinite reverse}
+  /* film grain over everything */
+  .grain{position:absolute;inset:-60%;pointer-events:none;z-index:15;opacity:.16;mix-blend-mode:overlay;background-image:var(--noise);animation:grain 1s steps(6) infinite}
+  .grain2{position:absolute;inset:-60%;pointer-events:none;z-index:15;opacity:.06;background-image:var(--noise);animation:grain 1.4s steps(5) infinite reverse}
   @keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-5%,-2%)}80%{transform:translate(4%,5%)}}
 
   /* chrome */
   .bars{position:absolute;top:12px;left:14px;right:14px;display:flex;gap:4px;z-index:20}
-  .bar{flex:1;height:3px;background:rgba(255,255,255,.18);border-radius:3px;overflow:hidden}
+  .bar{flex:1;height:3px;background:rgba(255,255,255,.2);border-radius:3px;overflow:hidden}
   .bar i{display:block;height:100%;width:0;background:#fff}
   .bar.done i{width:100%}.bar.on i{animation:fill var(--dur,7s) linear forwards}
   .paused .bar.on i{animation-play-state:paused}
   @keyframes fill{to{width:100%}}
-  .top{position:absolute;top:24px;left:16px;right:12px;z-index:20;display:flex;justify-content:space-between;align-items:center}
-  .logo{display:flex;align-items:center;gap:7px;font-weight:700;font-size:13px;letter-spacing:-.01em}
-  .logo i{width:20px;height:20px;border-radius:6px;background:#fff;color:#000;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:900}
-  .ctrl{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:#fff;font-size:10px;cursor:pointer;backdrop-filter:blur(8px);position:relative;z-index:30}
+  .top{position:absolute;top:24px;left:18px;right:14px;z-index:20;display:flex;justify-content:space-between;align-items:center}
+  .logo{font:600 12px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+  .ctrl{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.1);color:#fff;font-size:10px;cursor:pointer;position:relative;z-index:30}
   .nav{position:absolute;inset:0;display:flex;z-index:10}
   .nav div{flex:1;cursor:pointer}.nav div:last-child{flex:2}
-  .hint{position:absolute;bottom:12px;left:0;right:0;text-align:center;font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--dim);z-index:20;pointer-events:none;transition:opacity .3s}
+  .hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:500 10.5px var(--mono);letter-spacing:.08em;color:var(--dim);z-index:20;pointer-events:none;transition:opacity .3s}
 
   /* slides */
-  .slide{position:absolute;inset:0;padding:64px 12px 16px;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .45s;overflow:hidden}
+  .slide{position:absolute;inset:0;padding:62px 12px 14px;display:flex;flex-direction:column;gap:8px;opacity:0;pointer-events:none;transition:opacity .45s;overflow:hidden}
   .slide.active{opacity:1;pointer-events:auto}
-  .ambient{position:absolute;inset:0;z-index:-1;pointer-events:none}
-  .head{padding:4px 6px 2px}
-  .eyebrow{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);display:flex;align-items:center;gap:8px}
-  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc,var(--red));box-shadow:0 0 10px var(--acc,var(--red))}
-  h2{font-size:32px;line-height:1;font-weight:600;letter-spacing:-.035em;margin-top:8px}
-  .it{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+  .head{padding:2px 6px 4px}
+  .eyebrow{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+  h2{font-size:31px;line-height:1.02;font-weight:600;letter-spacing:-.035em;margin-top:6px}
 
-  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;flex:1;min-height:0}
-  .c{position:relative;border-radius:22px;background:var(--card);padding:15px 15px 14px;overflow:hidden;display:flex;flex-direction:column;box-shadow:inset 0 0 0 1px var(--line)}
-  .c.grainy::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.3;mix-blend-mode:overlay;pointer-events:none;border-radius:inherit}
-  .c.scan::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.07) 0 1px,transparent 1px 3px);pointer-events:none}
-  .g-red.scan::before,.g-white.scan::before{background:repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px)}
-  .s6{grid-column:span 6}.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
-  .lab{font:500 10px var(--mono);letter-spacing:.13em;text-transform:uppercase;opacity:.6;display:flex;justify-content:space-between;gap:8px}
-  .val{font-size:40px;font-weight:700;letter-spacing:-.05em;line-height:1;margin-top:auto;padding-top:14px}
-  .sub{font-size:12.5px;font-weight:500;opacity:.68;margin-top:5px;line-height:1.3}
+  /* bento */
+  .bento{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;grid-auto-rows:58px}
+  .c{position:relative;border-radius:24px;background:var(--black);padding:16px;overflow:hidden;display:flex;flex-direction:column}
+  .c::after{content:"";position:absolute;inset:0;background-image:var(--noise);opacity:.22;mix-blend-mode:overlay;pointer-events:none}
+  .scan::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.11) 0 1px,transparent 1px 3px);pointer-events:none;z-index:1}
+  .c > *{position:relative;z-index:2}
+  .w1{grid-column:span 1}.w2{grid-column:span 2}.w3{grid-column:span 3}.w4{grid-column:span 4}.w5{grid-column:span 5}.w6{grid-column:span 6}
+  .h1{grid-row:span 1}.h2{grid-row:span 2}.h3{grid-row:span 3}.h4{grid-row:span 4}.h5{grid-row:span 5}.h6{grid-row:span 6}
+  .t-red{background:var(--red);color:#0b0b0b}
+  .t-paper{background:var(--paper);color:#0b0b0b}
+  .t-velvet{background:var(--velvet);color:var(--pink)}
+  .t-pink{background:var(--pink);color:#2a0d16}
+  .t-navy{background:var(--navy);color:#fff}
+  .t-burg{background:var(--burg);color:#fff}
+  .t-black{background:var(--black);color:var(--white)}
+  .t-ink{background:#0e0e0e;color:var(--white)}
+  .lab{font:500 10.5px var(--mono);letter-spacing:.12em;text-transform:uppercase;opacity:.65;display:flex;justify-content:space-between;gap:8px}
+  .num{font-weight:600;letter-spacing:-.055em;line-height:.9;margin-top:auto}
+  .sub{font-size:13px;font-weight:500;opacity:.78;margin-top:6px;line-height:1.3}
+  .end{margin-top:auto}
 
-  /* surfaces */
-  .g-mesh{background:radial-gradient(90% 90% at 0% 100%,#ea6a3b 0%,rgba(234,106,59,0) 60%),radial-gradient(90% 80% at 100% 0%,#2f8c84 0%,rgba(47,140,132,0) 62%),radial-gradient(60% 60% at 60% 60%,#1e3d3b,transparent),#121212}
-  .g-mesh2{background:radial-gradient(80% 90% at 100% 100%,#ea6a3b 0%,rgba(234,106,59,0) 58%),radial-gradient(90% 80% at 0% 0%,#2f8c84 0%,rgba(47,140,132,0) 60%),#111}
-  .g-blue{background:radial-gradient(120% 75% at 50% 125%,#e4e5ff 0%,#8d93ff 18%,#2a36ff 38%,rgba(42,54,255,0) 72%),#121318}
-  .g-red{background:radial-gradient(100% 90% at 20% 10%,#ff4a3a,#e8291c 50%,#9b130b);color:#0b0b0b}
-  .g-velvet{background:radial-gradient(110% 90% at 25% 10%,#1f6a50 0%,#0f3a2c 50%,#06180f 100%);color:var(--pink)}
-  .g-navy{background:linear-gradient(150deg,#1e3592 0%,#16276a 45%,#5a1530 100%)}
-  .g-burg{background:radial-gradient(100% 100% at 80% 0%,#a52350,#7b1734 50%,#3e0a1a)}
-  .g-white{background:#f2efe8;color:#0b0b0b}
+  /* textured blobs */
+  .blob{position:absolute;inset:-20%;width:140%;height:140%;z-index:0 !important;animation:drift 18s ease-in-out infinite alternate}
+  @keyframes drift{0%{transform:translate(0,0) scale(1)}100%{transform:translate(-4%,3%) scale(1.08)}}
 
   /* entrance */
   .slide .head,.slide .c{opacity:0;transform:translateY(16px) scale(.985);filter:blur(5px)}
-  .slide.active .head,.slide.active .c{animation:in .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--k,0)*75ms)}
+  .slide.active .head,.slide.active .c{animation:in .7s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--k,0)*70ms)}
   @keyframes in{to{opacity:1;transform:none;filter:none}}
 
-  /* numbers */
+  /* odometer numbers */
   .odo{display:inline-flex;line-height:1;white-space:nowrap}
   .odo .d{display:inline-block;height:1em;overflow:hidden}
   .odo .d > span{display:flex;flex-direction:column;transition:transform 1.8s cubic-bezier(.12,.9,.18,1)}
   .odo .d i{font-style:normal;height:1em;line-height:1em;display:block;text-align:center}
-  .odo .x{display:inline-block;opacity:0;transform:translateY(.3em);transition:opacity .4s 1.3s,transform .5s 1.3s cubic-bezier(.3,1.6,.5,1)}
+  .odo .x{display:inline-block;opacity:0;transform:translateY(.25em);transition:opacity .4s 1.3s,transform .5s 1.3s cubic-bezier(.3,1.6,.5,1)}
   .odo.go .x{opacity:1;transform:none}
 
   /* rolling words */
-  .roll{position:relative;height:290px;overflow:hidden;margin-top:6px;-webkit-mask:linear-gradient(transparent,#000 32%,#000 68%,transparent);mask:linear-gradient(transparent,#000 32%,#000 68%,transparent)}
+  .roll{position:relative;height:180px;margin-top:6px;overflow:hidden;-webkit-mask:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask:linear-gradient(transparent,#000 35%,#000 65%,transparent)}
   .roll ul{list-style:none;transition:transform .7s cubic-bezier(.6,0,.2,1)}
-  .roll li{height:58px;line-height:58px;font-size:50px;font-weight:500;letter-spacing:-.045em;color:rgba(255,255,255,.18);transition:color .5s}
-  .roll li.on{background:linear-gradient(90deg,#ff7a45,#e4b58f 45%,#5fc2b2);-webkit-background-clip:text;background-clip:text;color:transparent}
-  .roll li.on.last{background:linear-gradient(90deg,#fff,#c9ccff);-webkit-background-clip:text;background-clip:text}
+  .roll li{height:60px;line-height:60px;font-size:50px;font-weight:600;letter-spacing:-.045em;color:rgba(255,255,255,.16);transition:color .45s}
+  .roll li.on{color:#fff}
+
+  /* heatmap */
+  .heat{display:grid;grid-auto-flow:column;gap:4px;margin-top:10px}
+  .heat i{display:block;border-radius:4px;background:#232323;opacity:0;transform:scale(.4);transition:opacity .35s,transform .45s cubic-bezier(.3,1.5,.5,1)}
+  .slide.active .heat i{opacity:1;transform:none}
+  .heat i.l1{background:#1d4a39}.heat i.l2{background:#2c7656}.heat i.l3{background:#56a77d}.heat i.l4{background:#f4c2cd}
+  .heat i.out{visibility:hidden}
+  .months{display:grid;grid-auto-flow:column;gap:4px;font:500 10px var(--mono);letter-spacing:.06em;opacity:.6;margin-top:10px}
+  .legend{display:flex;align-items:center;gap:4px;font:500 10px var(--mono);opacity:.6;margin-top:10px;justify-content:flex-end}
+  .legend i{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+  /* hour chart */
+  .hours{display:flex;align-items:flex-end;gap:3px;height:70px;margin-top:12px}
+  .hours i{flex:1;background:rgba(244,194,205,.55);border-radius:3px 3px 1px 1px;transform:scaleY(0);transform-origin:bottom;transition:transform .9s cubic-bezier(.2,.9,.2,1)}
+  .hours i.pk{background:var(--red)}
+  .slide.active .hours i{transform:scaleY(1)}
+  .hlab{display:flex;justify-content:space-between;font:500 10px var(--mono);opacity:.55;margin-top:6px}
 
   /* bars */
-  .rows{display:flex;flex-direction:column;gap:10px;margin-top:12px}
-  .row{display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:13px;font-weight:600}
-  .row .pv{font-family:var(--mono);font-size:11.5px;opacity:.75}
-  .track{grid-column:1/3;height:6px;background:rgba(255,255,255,.08);border-radius:6px;overflow:hidden}
-  .fillbar{height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#ea6a3b,#5fc2b2);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+  .rows{display:flex;flex-direction:column;gap:11px;margin-top:14px}
+  .row{display:grid;grid-template-columns:1fr auto;gap:5px 8px;font-size:14px;font-weight:600}
+  .row .pv{font:600 12px var(--mono);opacity:.8}
+  .track{grid-column:1/3;height:7px;background:rgba(255,255,255,.09);border-radius:7px;overflow:hidden}
+  .fillbar{height:100%;width:0;border-radius:7px;background:var(--pink);transition:width 1.3s cubic-bezier(.2,.8,.2,1)}
+  .row:first-child .fillbar{background:var(--red)}
 
   /* bits */
-  .plist{list-style:none;margin-top:12px;display:flex;flex-direction:column;gap:8px}
-  .plist li{display:flex;gap:10px;align-items:baseline;font-size:16px;font-weight:600;letter-spacing:-.015em}
-  .plist .n{font-family:var(--mono);font-size:11px;opacity:.45;width:16px}
-  .chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
-  .chip{padding:6px 10px;border-radius:999px;font-size:12px;font-weight:600;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line)}
-  .chip.hot{background:#fff;color:#000}
-  .w{font-size:18px;font-weight:600;letter-spacing:-.02em;line-height:1.55}
+  .plist{list-style:none;margin-top:14px;display:flex;flex-direction:column;gap:9px}
+  .plist li{display:flex;gap:12px;align-items:baseline;font-size:19px;font-weight:600;letter-spacing:-.02em}
+  .plist .n{font:500 11px var(--mono);opacity:.45;width:16px;flex:none}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .chip{padding:7px 11px;border-radius:999px;font-size:13px;font-weight:600;background:rgba(255,255,255,.09)}
+  .t-paper .chip,.t-pink .chip{background:rgba(0,0,0,.08)}
+  .chip.hot{background:var(--red);color:#0b0b0b}
+  .w{font-size:21px;font-weight:600;letter-spacing:-.025em;line-height:1.45}
   .ban .w{position:relative;display:inline-block}
-  .ban .w::after{content:"";position:absolute;left:-2px;right:-2px;top:54%;height:2.5px;background:#0b0b0b;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.3,1)}
+  .ban .w::after{content:"";position:absolute;left:-2px;right:-2px;top:54%;height:3px;background:#0b0b0b;transform:scaleX(0);transform-origin:left;transition:transform .45s cubic-bezier(.6,0,.3,1)}
   .slide.active .ban .w::after{transform:scaleX(1)}
-  .slide.active .ban div:nth-child(1) .w::after{transition-delay:.7s}.slide.active .ban div:nth-child(2) .w::after{transition-delay:.85s}
-  .slide.active .ban div:nth-child(3) .w::after{transition-delay:1s}.slide.active .ban div:nth-child(4) .w::after{transition-delay:1.15s}
-  .quote{display:inline-block;font:700 13px var(--mono);padding:7px 10px;border-radius:10px;background:rgba(246,195,207,.14);box-shadow:inset 0 0 0 1px rgba(246,195,207,.25);color:var(--pink);margin:8px 5px 0 0;transform:rotate(var(--r,0deg))}
-  .tl{display:flex;flex-direction:column;gap:11px;margin-top:12px}
-  .tl .m{display:grid;grid-template-columns:40px 1fr;gap:8px;align-items:baseline;font-size:15px;font-weight:600;letter-spacing:-.01em}
-  .tl .mo{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
-  .pill{align-self:flex-start;font:500 10px var(--mono);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(0,0,0,.2);box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+  .slide.active .ban div:nth-child(1) .w::after{transition-delay:.8s}.slide.active .ban div:nth-child(2) .w::after{transition-delay:.95s}
+  .slide.active .ban div:nth-child(3) .w::after{transition-delay:1.1s}.slide.active .ban div:nth-child(4) .w::after{transition-delay:1.25s}
+  .quote{display:inline-block;font:600 14px var(--mono);padding:8px 11px;border-radius:10px;background:var(--pink);color:#2a0d16;margin:8px 6px 0 0;transform:rotate(var(--r,0deg))}
+  .tl{display:flex;flex-direction:column;gap:14px;margin-top:16px}
+  .tl .m{display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:baseline;font-size:17px;font-weight:600;letter-spacing:-.015em;line-height:1.25}
+  .tl .mo{font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;opacity:.6}
+  .obs-t{font-size:23px;font-weight:600;letter-spacing:-.03em;line-height:1.1;margin-top:auto}
 
   /* final */
   .posterwrap{flex:1;min-height:0;display:flex;align-items:center;justify-content:center}
   .slide.active .posterwrap{animation:pop 1s cubic-bezier(.2,1.25,.3,1) forwards}
   @keyframes pop{0%{opacity:0;transform:scale(.85) rotate(-3deg);filter:blur(8px)}100%{opacity:1;transform:none;filter:none}}
-  #poster{height:100%;max-width:100%;aspect-ratio:9/16;border-radius:20px;box-shadow:0 24px 70px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08)}
+  #poster{height:100%;max-width:100%;aspect-ratio:9/16;border-radius:22px;box-shadow:0 24px 70px rgba(0,0,0,.7)}
   .actions{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:6px;position:relative;z-index:25}
-  .btn{height:44px;border-radius:14px;border:0;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--line);color:#fff;font:600 13px var(--sans);cursor:pointer}
-  .btn.primary{background:#fff;color:#000;box-shadow:none}
+  .btn{height:46px;border-radius:15px;border:0;background:#1d1d1d;color:#fff;font:600 13px var(--sans);cursor:pointer}
+  .btn.primary{background:var(--red);color:#0b0b0b}
   .btn:active{transform:scale(.96)}
-  .toast{position:absolute;left:50%;bottom:76px;transform:translate(-50%,12px);background:#fff;color:#000;font-weight:600;font-size:13px;padding:9px 14px;border-radius:12px;opacity:0;transition:.3s;z-index:40;pointer-events:none}
+  .toast{position:absolute;left:50%;bottom:80px;transform:translate(-50%,12px);background:#fff;color:#000;font-weight:600;font-size:13px;padding:9px 14px;border-radius:12px;opacity:0;transition:.3s;z-index:40;pointer-events:none}
   .toast.show{opacity:1;transform:translate(-50%,0)}
   .burst{position:absolute;inset:0;pointer-events:none;z-index:12}
   .burst i{position:absolute;left:50%;top:45%;width:7px;height:12px;border-radius:2px;background:var(--c);opacity:0}
   .slide.active .burst i{animation:fly 1.7s cubic-bezier(.15,.7,.3,1) forwards;animation-delay:var(--dl)}
   @keyframes fly{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--rot))}}
-  @media (prefers-reduced-motion:reduce){.grain,.grain2{animation:none}}
+  @media (prefers-reduced-motion:reduce){.grain,.grain2,.blob{animation:none}}
 </style>
 </head>
 <body>
@@ -143,7 +160,7 @@
   <div id="slides"></div>
   <div class="grain2"></div><div class="grain"></div>
   <div class="bars" id="bars"></div>
-  <div class="top"><div class="logo"><i>✳</i>Wrapped</div><button class="ctrl" id="pause" aria-label="Pause">❚❚</button></div>
+  <div class="top"><div class="logo">✳ Wrapped</div><button class="ctrl" id="pause" aria-label="Pause">❚❚</button></div>
   <div class="nav"><div id="prev"></div><div id="next"></div></div>
   <div class="hint" id="hint">TAP · ← → · SPACE</div>
   <div class="toast" id="toast"></div>
@@ -155,200 +172,264 @@
 const DATA = /*__WRAPPED_DATA__*/null;
 
 (function(){
-  const D = DATA, $ = s => document.querySelector(s);
-  if(!D){$('#slides').innerHTML='<section class="slide active"><h2>No data yet</h2><p>Run python3 scripts/build.py data/example.json</p></section>';return;}
-  const NAME=D.name||'You', YEAR=D.year||new Date().getFullYear();
+  const $ = s => document.querySelector(s);
+  /* fixed 440×880 design, scaled to fit any screen */
+  const fitPhone=()=>document.documentElement.style.setProperty('--s',Math.min(innerWidth/440,innerHeight/880,1.2));
+  fitPhone(); addEventListener('resize',fitPhone);
+  if(!DATA){$('#slides').innerHTML='<section class="slide active"><h2>No data yet</h2><p>Run python3 scripts/build.py data/example.json</p></section>';return;}
+  const D=DATA, NAME=D.name||'You', YEAR=D.year||new Date().getFullYear();
   document.title=`${NAME} × Claude · Wrapped ${YEAR}`;
   const strip=s=>String(s??'').replace(/&shy;/g,'').replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+  const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const iso=d=>d.toISOString().slice(0,10), addD=(d,n)=>{const x=new Date(d);x.setUTCDate(x.getUTCDate()+n);return x};
+  const fmt=s=>{const d=new Date(s+'T00:00:00Z');return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`};
 
+  /* ---------- stats from activity ---------- */
+  const A=D.activity||{days:{},hours:[]}, keys=Object.keys(A.days).sort();
+  const S={total:0,activeDays:0,span:0,streak:0,busiestDate:'',busiestCount:0,peakHour:0,late:0};
+  if(keys.length){
+    const first=new Date(keys[0]+'T00:00:00Z'), last=new Date(keys[keys.length-1]+'T00:00:00Z');
+    S.span=Math.round((last-first)/864e5)+1;
+    let run=0;
+    for(let d=first;d<=last;d=addD(d,1)){const c=A.days[iso(d)]||0;S.total+=c;if(c){S.activeDays++;run++;S.streak=Math.max(S.streak,run)}else run=0;
+      if(c>S.busiestCount){S.busiestCount=c;S.busiestDate=iso(d)}}
+  }
+  if(A.hours&&A.hours.length){S.peakHour=A.hours.indexOf(Math.max(...A.hours));S.late=A.hours.slice(0,6).reduce((a,b)=>a+b,0)}
+  const fill=s=>String(s??'').replace(/\{(\w+)\}/g,(m,k)=>k in S?S[k]:m);
+
+  /* ---------- builders ---------- */
   const out=[]; let k=0;
   const K=()=>`style="--k:${k++}"`;
-  const sec=(inner,secs,ambient='',acc='var(--red)')=>{ out.push([`<section class="slide" style="--acc:${acc}">${ambient?`<div class="ambient" style="background:${ambient}"></div>`:''}${inner}</section>`,secs]); k=0; };
+  const sec=(inner,secs,ambient='')=>{out.push([`<section class="slide">${ambient}${inner}</section>`,secs]);k=0};
   const head=(eye,title)=>`<div class="head" ${K()}><div class="eyebrow">${eye}</div>${title?`<h2>${title}</h2>`:''}</div>`;
   const card=(cls,inner)=>`<div class="c ${cls}" ${K()}>${inner}</div>`;
-  const num=(v,style='')=>`<div class="val" ${style?`style="${style}"`:''}><span data-v="${v}">${v}</span></div>`;
+  const big=(v,size)=>`<div class="num" style="font-size:${size}px"><span data-v="${fill(v)}">${fill(v)}</span></div>`;
+  let blobN=0;
+  const blob=(parts,seed=3)=>{const id='bf'+(blobN++);return `<svg class="blob" viewBox="0 0 400 400" preserveAspectRatio="none" aria-hidden="true"><defs>
+    <filter id="${id}" x="-40%" y="-40%" width="180%" height="180%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="3" seed="${seed}" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="170" xChannelSelector="R" yChannelSelector="G" result="d"/>
+      <feGaussianBlur in="d" stdDeviation="16" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="${seed+7}" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+      <feComposite in="g" in2="b" operator="in" result="gm"/>
+      <feBlend in="b" in2="gm" mode="multiply"/>
+    </filter></defs><g filter="url(#${id})">${parts.map(([x,y,r,c])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.78}" fill="${c}"/>`).join('')}</g></svg>`};
 
-  /* 1 · intro: rolling words */
+  /* 1 · intro */
   if(D.intro){ const w=D.intro.words||['Wrapped.'];
-    sec(`${head(`${YEAR} · for ${NAME}`)}
-      <div class="bento" style="grid-template-rows:1fr;padding-bottom:22px">
-        ${card('s6 g-blue grainy',`<div class="lab"><span>Claude × ${NAME}</span><span>${YEAR}</span></div>
-          <div style="margin-top:auto;font-size:22px;font-weight:500;letter-spacing:-.02em;opacity:.9">${D.intro.lead||'Your year with Claude was'}</div>
-          <div class="roll" id="roll"><ul>${['','',...w,'',''].map(x=>`<li>${x}</li>`).join('')}</ul></div>`)}
-      </div>`, 6.5, 'radial-gradient(90% 50% at 50% 100%,rgba(42,54,255,.35),transparent)', '#8d93ff'); }
+    sec(`${head(`${YEAR} · ${NAME} × Claude`)}
+      <div class="bento" style="grid-auto-rows:1fr;flex:1">
+        ${card('w6 t-ink',`${blob([[120,330,170,'#2a36ff'],[300,360,150,'#5a63ff'],[210,250,90,'#b9bcff']],5)}
+          <div class="lab"><span>Claude Wrapped</span><span>${YEAR}</span></div>
+          <div class="end" style="font-size:23px;font-weight:500;letter-spacing:-.02em">${D.intro.lead||'Your year with Claude was'}</div>
+          <div class="roll" id="roll"><ul>${['',...w,''].map(x=>`<li>${x}</li>`).join('')}</ul></div>`)}
+      </div>`,7); }
 
-  /* 2 · numbers */
-  if(D.numbers){ const n=D.numbers, it=n.items||[], span=it.length%3===0?2:3;
-    sec(`${head('By the numbers','Your year, <span class="it">counted.</span>')}
-      <div class="bento" style="grid-template-rows:1.4fr repeat(${Math.ceil(it.length*span/6)},1fr)">
-        ${card('s6 g-blue grainy',`<div class="lab"><span>Conversations</span><span>●</span></div>${num(n.hero.value,'font-size:112px;font-weight:600;letter-spacing:-.06em')}<div class="sub" style="opacity:.9">${n.hero.label}</div>`)}
-        ${it.map((x,j)=>card(`s${span}${j===0?' g-mesh grainy':''}`,`<div class="lab"><span>0${j+1}</span></div>${num(x.value,'font-size:34px')}<div class="sub">${x.label}</div>`)).join('')}
-      </div>`, 8, '', '#8d93ff'); }
+  /* 2 · activity */
+  if(keys.length){
+    const first=new Date(keys[0]+'T00:00:00Z'), last=new Date(keys[keys.length-1]+'T00:00:00Z');
+    const start=addD(first,-((first.getUTCDay()+6)%7)), end=addD(last,6-((last.getUTCDay()+6)%7));
+    const weeks=Math.round((end-start)/864e5+1)/7, cell=Math.min(20,Math.floor((388-(weeks-1)*4)/weeks));
+    let cells='',months='',lastM=-1;
+    for(let wk=0;wk<weeks;wk++){
+      const wd=addD(start,wk*7), m=wd.getUTCMonth();
+      months+=`<span style="width:${cell}px">${m!==lastM?MON[m]:''}</span>`; lastM=m;
+      for(let dd=0;dd<7;dd++){const d=addD(start,wk*7+dd), c=A.days[iso(d)]||0, out_=d<first||d>last;
+        const l=c===0?0:c<=2?1:c<=4?2:c<=6?3:4;
+        cells+=`<i class="${out_?'out':l?'l'+l:''}" style="width:${cell}px;height:${cell}px;transition-delay:${.35+wk*.045}s" title="${iso(d)}: ${c}"></i>`}}
+    const hrs=A.hours||[], hm=Math.max(...hrs,1);
+    sec(`${head('When we talked','Almost every day.')}
+      <div class="bento">
+        ${card('w6 h4 t-black',`<div class="lab"><span>Chats per day</span><span>${fmt(keys[0])} – ${fmt(keys[keys.length-1])}</span></div>
+          <div class="months" style="grid-template-columns:repeat(${weeks},${cell}px)">${months}</div>
+          <div class="heat" style="grid-template-rows:repeat(7,${cell}px);margin-top:6px">${cells}</div>
+          <div class="legend">less <i style="background:#232323"></i><i style="background:#1d4a39"></i><i style="background:#2c7656"></i><i style="background:#56a77d"></i><i style="background:#f4c2cd"></i> more</div>`)}
+        ${card('w4 h3 t-red scan',`<div class="lab"><span>Conversations</span></div>${big(S.total,96)}<div class="sub">in ${S.span} days</div>`)}
+        ${card('w2 h3 t-paper',`<div class="lab"><span>Days</span></div>${big(S.activeDays,58)}<div class="sub">out of ${S.span} with at least one chat</div>`)}
+        ${card('w3 h2 t-velvet',`<div class="lab"><span>Longest streak</span></div>${big(S.streak+' days',40)}`)}
+        ${card('w3 h2 t-navy',`<div class="lab"><span>Busiest day</span></div>${big(fmt(S.busiestDate),40)}<div class="sub">${S.busiestCount} chats</div>`)}
+        ${hrs.length?card('w6 h3 t-ink',`<div class="lab"><span>Time of day</span><span>peak ${String(S.peakHour).padStart(2,'0')}:00 · ${S.late} after midnight</span></div>
+          <div class="hours">${hrs.map((h,i)=>`<i class="${i===S.peakHour?'pk':''}" style="height:${Math.max(4,h/hm*100)}%;transition-delay:${.4+i*.03}s"></i>`).join('')}</div>
+          <div class="hlab"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div>`):''}
+      </div>`,10); }
 
-  /* 3 · topics */
+  /* 3 · numbers (irregular) */
+  function rowsUsed(items){let cols=0,rows=0,rowH=0;items.forEach(x=>{const w=x.w||3,h=x.h||2;if(cols+w>6){rows+=rowH;cols=0;rowH=0}cols+=w;rowH=Math.max(rowH,h)});return rows+rowH}
+  if(D.numbers){ const it=D.numbers.items||[];
+    sec(`${head('By the numbers','The rest of your year.')}
+      <div class="bento" style="grid-auto-rows:${Math.floor((726-8*(Math.max(...[0].concat(rowsUsed(it)))-1))/Math.max(1,rowsUsed(it)))}px">
+        ${it.map(x=>{const w=x.w||3,h=x.h||2,size=h>=3&&w>=4?112:h>=3?72:w>=4?60:52;
+          return card(`w${w} h${h} t-${x.tone||'black'}${x.tone==='red'?' scan':''}`,`${x.sub?`<div class="lab"><span>${x.sub}</span></div>`:''}${big(x.value,size)}<div class="sub">${x.label}</div>`)}).join('')}
+      </div>`,9); }
+
+  /* 4 · topics */
   if(D.topics){ const t=D.topics, max=Math.max(...t.categories.map(c=>c.pct));
-    sec(`${head('What we talked about','Your top <span class="it">genre.</span>')}
-      <div class="bento" style="grid-template-rows:1fr auto">
-        ${card('s6 g-mesh grainy',`<div class="lab"><span>No. 1 genre</span><span>${t.top.stat}</span></div>
-          <div style="font-size:54px;font-weight:600;letter-spacing:-.055em;line-height:1;margin-top:auto">${t.top.name}</div>
-          <div class="sub" style="opacity:.9;font-size:14px">${t.top.stat} ${t.top.note}</div>`)}
-        ${card('s6',`<div class="lab"><span>All genres</span><span>share</span></div><div class="rows">
+    sec(`${head('What we talked about',`Mostly ${t.top.name.toLowerCase()}.`)}
+      <div class="bento">
+        ${card('w6 h4 t-ink',`${blob([[60,330,150,'#e8693a'],[330,70,160,'#2f8c84'],[250,260,110,'#c9572e'],[120,120,80,'#1f5c57']],11)}
+          <div class="lab"><span>Top genre</span><span>${t.top.stat}</span></div>
+          <div class="end" style="font-size:58px;font-weight:700;letter-spacing:-.06em;line-height:.95">${t.top.name}</div>
+          <div class="sub" style="font-size:15px;opacity:.9">${t.top.stat} ${t.top.note}</div>`)}
+        ${card('w6 h5 t-black',`<div class="lab"><span>Everything else</span><span>share</span></div><div class="rows">
           ${t.categories.map(c=>`<div class="row"><span>${c.label}</span><span class="pv" data-v="${c.pct}%">${c.pct}%</span><div class="track"><div class="fillbar" data-w="${Math.round(c.pct/max*100)}"></div></div></div>`).join('')}</div>`)}
-      </div>`, 8, 'radial-gradient(80% 40% at 0% 30%,rgba(232,105,58,.16),transparent),radial-gradient(70% 40% at 100% 0%,rgba(47,140,132,.18),transparent)', '#ea6a3b'); }
+        ${t.extra?card('w6 h2 t-pink',`<div class="lab"><span>${t.extra.label}</span></div><div class="end" style="font-size:19px;font-weight:600;letter-spacing:-.02em;line-height:1.2">${t.extra.text}</div>`):''}
+      </div>`,9); }
 
-  /* 4 · style */
-  if(D.prompts||D.words){
-    sec(`${head('Your style guide','On <span class="it">repeat.</span>')}
-      <div class="bento" style="grid-template-rows:auto 1fr">
-        ${D.prompts?card('s6 g-white scan',`<div class="lab"><span>Most-played prompts</span><span>★</span></div><ol class="plist">${D.prompts.map((p,j)=>`<li><span class="n">0${j+1}</span>“${p}”</li>`).join('')}</ol>`):''}
-        ${D.words?card('s3',`<div class="lab"><span>Asked for</span><span>✓</span></div><div style="margin-top:auto">${D.words.loved.map(w=>`<div class="w">${w}</div>`).join('')}</div>`)
-          + card('s3 g-red grainy scan ban',`<div class="lab"><span>Banned</span><span>✕</span></div><div style="margin-top:auto">${D.words.banned.map(w=>`<div><span class="w">${w}</span></div>`).join('')}</div>`):''}
-      </div>`, 8.5, 'linear-gradient(180deg,transparent 40%,rgba(232,41,28,.14))'); }
+  /* 5 · style */
+  if(D.prompts||D.words){ const W=D.words||{};
+    sec(`${head('How you ask','Short, fast, specific.')}
+      <div class="bento">
+        ${D.prompts?card('w6 h5 t-paper',`<div class="lab"><span>Most-used prompts</span></div><ol class="plist">${D.prompts.map((p,j)=>`<li><span class="n">0${j+1}</span>“${p}”</li>`).join('')}</ol>`):''}
+        ${W.loved?card('w3 h4 t-black',`<div class="lab"><span>Asked for</span><span>✓</span></div><div class="end">${W.loved.map(w=>`<div class="w">${w}</div>`).join('')}</div>`):''}
+        ${W.banned?card('w3 h4 t-red scan ban',`<div class="lab"><span>Banned</span><span>✕</span></div><div class="end">${W.banned.map(w=>`<div><span class="w">${w}</span></div>`).join('')}</div>`):''}
+        ${W.languages?card('w6 h2 t-velvet',`<div class="lab"><span>Languages you wrote in</span><span>${W.languages.length}</span></div><div class="chips">${W.languages.map(l=>`<span class="chip">${l}</span>`).join('')}</div>`):''}
+      </div>`,9); }
 
-  /* 5 · treatment */
+  /* 6 · treatment */
   if(D.treatment){ const t=D.treatment;
-    sec(`${head('How you treated me', t.headline.replace(/(\S+)$/,'<span class="it">$1</span>'))}
-      <div class="bento" style="grid-template-rows:auto auto auto 1fr">
-        ${card('s6 g-velvet grainy',`<div class="lab"><span>Your typing, verbatim</span><span>⌨</span></div><div style="margin-top:4px">${t.quotes.map((q,j)=>`<span class="quote" style="--r:${[-2,1.5,-1][j%3]}deg">${q}</span>`).join('')}</div>`)}
-        ${t.stats.map((s,j)=>card(`s3${j===0?' g-velvet grainy':''}`,`${num(s.value,'font-size:32px;padding-top:0')}<div class="sub">${s.label}</div>`)).join('')}
-        ${t.right?card('s6 g-red grainy scan',`<div class="lab"><span>The time you were right</span><span>!</span></div><div style="font-size:36px;font-weight:700;letter-spacing:-.045em;margin-top:auto;line-height:1">${t.right.title}</div><div class="sub" style="opacity:.85">${t.right.note}</div>`):''}
-      </div>`, 9, 'radial-gradient(80% 40% at 50% 0%,rgba(31,106,80,.35),transparent)', '#f6c3cf'); }
+    sec(`${head('How you treated me',t.headline)}
+      <div class="bento">
+        ${card('w6 h3 t-black',`<div class="lab"><span>Your typing, unedited</span></div><div class="end">${t.quotes.map((q,j)=>`<span class="quote" style="--r:${[-2,1.5,-1][j%3]}deg">${q}</span>`).join('')}</div>`)}
+        ${t.stats.map((s,j)=>card(`w3 h2 ${['t-paper','t-velvet','t-navy','t-burg'][j%4]}`,`${big(s.value,40)}<div class="sub">${s.label}</div>`)).join('')}
+        ${t.right?card('w6 h3 t-red scan',`<div class="lab"><span>The time you were right</span></div><div class="end" style="font-size:44px;font-weight:700;letter-spacing:-.05em;line-height:1">${t.right.title}</div><div class="sub" style="font-size:14px;opacity:.85">${t.right.note}</div>`):''}
+      </div>`,9.5); }
 
-  /* 6 · observations */
-  if(D.observations){ const o=D.observations.slice(0,4), g=['g-navy grainy','','','g-burg grainy'];
-    sec(`${head('What I noticed','The deeper <span class="it">cut.</span>')}
-      <div class="bento" style="grid-template-rows:repeat(${Math.ceil(o.length/2)},1fr)">
-        ${o.map((x,j)=>card(`s3 ${g[j]}`,`<div class="lab"><span>0${j+1}</span></div><div style="margin-top:auto;font-size:21px;font-weight:600;letter-spacing:-.035em;line-height:1.1">${x.title}</div><div class="sub">${x.body}</div>`)).join('')}
-      </div>`, 9.5, 'radial-gradient(80% 40% at 100% 100%,rgba(123,23,52,.35),transparent),radial-gradient(80% 40% at 0% 20%,rgba(22,39,106,.45),transparent)', '#d9466f'); }
+  /* 7 · observations */
+  if(D.observations){ const o=D.observations.slice(0,5), lay=[['w4 h4','t-navy'],['w2 h4','t-pink'],['w2 h4','t-paper'],['w4 h4','t-burg'],['w6 h3','t-black']];
+    sec(`${head('Things I noticed','Patterns from 384 chats.'.replace('384',S.total||'your'))}
+      <div class="bento">
+        ${o.map((x,j)=>card(`${lay[j][0]} ${lay[j][1]}`,`<div class="lab"><span>0${j+1}</span></div><div class="obs-t" style="${lay[j][0].startsWith('w2')?'font-size:18px':''}">${x.title}</div><div class="sub">${x.body}</div>`)).join('')}
+      </div>`,11); }
 
-  /* 7 · year */
+  /* 8 · year */
   if(D.timeline||D.places){ const p=D.places;
-    sec(`${head('Your year','Where it <span class="it">went.</span>')}
-      <div class="bento" style="grid-template-rows:1fr auto">
-        ${D.timeline?card('s6 g-mesh2 grainy',`<div class="lab"><span>Timeline</span><span>${YEAR}</span></div><div class="tl" style="margin-top:auto">${D.timeline.map(m=>`<div class="m"><span class="mo">${m.month}</span><span>${m.text}</span></div>`).join('')}</div>`):''}
-        ${p?card('s6',`<div class="lab"><span>Passport</span><span><span data-v="${p.list.length}">${p.list.length}</span> places</span></div>
+    sec(`${head('Your year','Where it went.')}
+      <div class="bento">
+        ${D.timeline?card('w6 h6 t-velvet',`<div class="lab"><span>Timeline</span><span>${YEAR}</span></div><div class="tl end">${D.timeline.map(m=>`<div class="m"><span class="mo">${m.month}</span><span>${m.text}</span></div>`).join('')}</div>`):''}
+        ${p?card('w6 h5 t-black',`<div class="lab"><span>Passport</span><span>next: ${p.next||'?'}</span></div>
+          ${big(p.list.length+' places',52)}
           <div class="chips">${p.list.map(x=>`<span class="chip">${x}</span>`).join('')}${p.next?`<span class="chip hot">${p.next} next →</span>`:''}</div>`):''}
-      </div>`, 8.5, 'radial-gradient(80% 40% at 100% 0%,rgba(47,140,132,.2),transparent)', '#5fc2b2'); }
+      </div>`,9); }
 
-  /* 8 · personality */
-  if(D.personality){ const p=D.personality, tr=p.traits||[];
-    sec(`${head('Your Claude personality')}
-      <div class="bento" style="grid-template-rows:1fr auto">
-        ${card('s6 g-red grainy scan',`<span class="pill">Personality</span>
-          <div style="margin-top:auto;font-size:clamp(40px,13.5vw,60px);font-weight:700;letter-spacing:-.06em;line-height:.9">${p.name.replace(/^The /,'The<br>')}</div>
-          <div style="font-family:var(--serif);font-style:italic;font-size:25px;margin-top:12px">${p.blurb}</div>`)}
-        ${tr.map((t,j)=>card(`s${tr.length===3?2:3}`,`<div class="lab"><span>0${j+1}</span></div><div style="font-size:13.5px;font-weight:600;margin-top:16px;line-height:1.25">${t}</div>`)).join('')}
-      </div>`, 7.5, 'radial-gradient(80% 50% at 50% 30%,rgba(232,41,28,.22),transparent)'); }
-
-  /* 9 · final */
-  const cols=['#ea6a3b','#5fc2b2','#8d93ff','#f6c3cf','#e8291c','#fff'];
+  /* 9 · final poster */
+  const cols=['#e5261b','#f4c2cd','#2a36ff','#56a77d','#ece7dc'];
   const burst=Array.from({length:44},(_,j)=>{const a=Math.random()*Math.PI*2,d=150+Math.random()*260;
-    return `<i style="--c:${cols[j%6]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-70}px;--rot:${Math.random()*720-360}deg;--dl:${.55+Math.random()*.3}s"></i>`}).join('');
-  sec(`${head('Your Wrapped · save &amp; share')}
+    return `<i style="--c:${cols[j%5]};--x:${Math.cos(a)*d}px;--y:${Math.sin(a)*d-70}px;--rot:${Math.random()*720-360}deg;--dl:${.55+Math.random()*.3}s"></i>`}).join('');
+  sec(`${head(D.personality?`You are ${D.personality.name}`:'Your Wrapped')}
     <div class="posterwrap"><canvas id="poster" width="1080" height="1920"></canvas></div>
     <div class="actions"><button class="btn primary" id="dl">↓ Save image</button><button class="btn" id="share">Share</button><button class="btn" id="copy">Copy</button><button class="btn" id="restart">↺</button></div>
-    ${D.outro&&D.outro.disclaimer?`<div style="font:500 10px var(--mono);color:var(--dim);text-align:center;letter-spacing:.03em">${D.outro.disclaimer}</div>`:''}
-    <div class="burst">${burst}</div>`, 600, 'radial-gradient(70% 40% at 50% 40%,rgba(42,54,255,.25),transparent)', '#8d93ff');
+    ${D.outro&&D.outro.disclaimer?`<div style="font:500 10px var(--mono);color:var(--dim);text-align:center">${D.outro.disclaimer}</div>`:''}
+    <div class="burst">${burst}</div>`,600);
 
   $('#slides').innerHTML=out.map(o=>o[0]).join('');
   const DUR=out.map(o=>o[1]);
 
-  /* number animations: odometer for numbers, scramble for words */
+  /* ---------- number animations ---------- */
   function odometer(el){
-    const v=el.dataset.v, m=/^(\D*?)(\d[\d,]*)(\D*)$/.exec(v);
+    const v=el.dataset.v, m=/^(\D*?)(\d[\d,]*)(.*)$/.exec(v);
     if(!m) return scramble(el,v);
     const [,pre,n,suf]=m, ds=[...n.replace(/,/g,'')];
-    el.innerHTML=`<span class="odo">${pre?`<span class="x">${pre}</span>`:''}${ds.map(()=>`<span class="d"><span>${Array.from({length:30},(_,j)=>`<i>${j%10}</i>`).join('')}</span></span>`).join('')}${suf?`<span class="x">${suf}</span>`:''}</span>`;
+    el.innerHTML=`<span class="odo">${pre?`<span class="x">${pre}</span>`:''}${ds.map(()=>`<span class="d"><span>${Array.from({length:30},(_,j)=>`<i>${j%10}</i>`).join('')}</span></span>`).join('')}${suf?`<span class="x">${suf.replace(/ /g,'&nbsp;')}</span>`:''}</span>`;
     const odo=el.firstChild, strips=[...odo.querySelectorAll('.d > span')];
-    requestAnimationFrame(()=>requestAnimationFrame(()=>{ odo.classList.add('go');
-      strips.forEach((s,j)=>{ s.style.transitionDelay=(j*.12)+'s'; s.style.transform=`translateY(-${(j<strips.length-1?20:10)+(+ds[j])}em)`; }); }));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{odo.classList.add('go');
+      strips.forEach((s,j)=>{s.style.transitionDelay=(j*.12)+'s';s.style.transform=`translateY(-${(j<strips.length-1?20:10)+(+ds[j])}em)`})}));
   }
-  function scramble(el,v){ const g='#%&@$*+=?!<>/01', ch=[...v]; let f=0; const T=20;
-    (function tick(){ f++; el.textContent=ch.map((c,j)=>c===' '?' ':(f/T>j/ch.length?c:g[Math.random()*g.length|0])).join(''); if(f<T) setTimeout(tick,45); else el.textContent=v; })(); }
-  function animateNums(s){ s.querySelectorAll('[data-v]').forEach((el,j)=>{ el.textContent=''; setTimeout(()=>odometer(el),300+j*80); }); }
+  function scramble(el,v){const g='#%&@$*+=?!<>/01',ch=[...v];let f=0;const T=20;
+    (function tick(){f++;el.textContent=ch.map((c,j)=>c===' '?' ':(f/T>j/ch.length?c:g[Math.random()*g.length|0])).join('');if(f<T)setTimeout(tick,45);else el.textContent=v})()}
+  function animateNums(s){s.querySelectorAll('[data-v]').forEach((el,j)=>{el.textContent='';setTimeout(()=>odometer(el),300+j*80)})}
 
   /* rolling words */
   let rollT=null;
-  function roll(){ clearInterval(rollT); const r=$('#roll'); if(!r) return; const ul=r.querySelector('ul'), li=[...ul.children], H=58;
-    const last=li.length-3; let idx=2;
-    const set=()=>{ ul.style.transform=`translateY(${-(idx-2)*H}px)`; li.forEach((l,j)=>l.className=j===idx?(idx===last?'on last':'on'):''); };
-    ul.style.transition='none'; set(); void ul.offsetWidth; ul.style.transition='';
-    rollT=setInterval(()=>{ if(idx>=last){clearInterval(rollT);return} idx++; set(); }, 850); }
+  function roll(){clearInterval(rollT);const r=$('#roll');if(!r)return;const ul=r.querySelector('ul'),li=[...ul.children],H=60,last=li.length-2;let idx=1;
+    const set=()=>{ul.style.transform=`translateY(${-(idx-1)*H}px)`;li.forEach((l,j)=>l.className=j===idx?'on':'')};
+    ul.style.transition='none';set();void ul.offsetWidth;ul.style.transition='';
+    rollT=setInterval(()=>{if(idx>=last){clearInterval(rollT);return}idx++;set()},900)}
 
-  /* player */
+  /* ---------- player ---------- */
   const slides=[...document.querySelectorAll('.slide')], barsEl=$('#bars'), phone=$('#phone');
   slides.forEach(()=>{const b=document.createElement('div');b.className='bar';b.innerHTML='<i></i>';barsEl.appendChild(b)});
   const bars=[...barsEl.children]; let i=0,timer=null,paused=false,started=0,remaining=0;
   function schedule(ms){clearTimeout(timer);started=Date.now();remaining=ms;timer=setTimeout(()=>{if(i<slides.length-1)go(i+1)},ms)}
   function go(n){
     if(n<0||n>=slides.length)return;
-    slides[i].classList.remove('active'); slides[i].querySelectorAll('.fillbar').forEach(f=>f.style.width='0');
-    i=n; const s=slides[i]; s.classList.remove('active'); void s.offsetWidth; s.classList.add('active');
+    slides[i].classList.remove('active');slides[i].querySelectorAll('.fillbar').forEach(f=>f.style.width='0');
+    i=n;const s=slides[i];s.classList.remove('active');void s.offsetWidth;s.classList.add('active');
     bars.forEach((b,j)=>{b.classList.toggle('done',j<i);b.classList.remove('on')});
-    const cur=bars[i]; cur.style.setProperty('--dur',DUR[i]+'s'); void cur.offsetWidth; cur.classList.add('on');
-    animateNums(s); if(s.querySelector('#roll')) roll();
+    const cur=bars[i];cur.style.setProperty('--dur',DUR[i]+'s');void cur.offsetWidth;cur.classList.add('on');
+    animateNums(s);if(s.querySelector('#roll'))roll();
     setTimeout(()=>s.querySelectorAll('.fillbar').forEach((f,j)=>{f.style.transitionDelay=(j*.08)+'s';f.style.width=f.dataset.w+'%'}),450);
-    paused=false; phone.classList.remove('paused'); $('#pause').textContent='❚❚';
-    schedule(DUR[i]*1000); $('#hint').style.opacity=i===0?'1':'0';
-    if(s.querySelector('#poster')) drawPoster();
+    paused=false;phone.classList.remove('paused');$('#pause').textContent='❚❚';
+    schedule(DUR[i]*1000);$('#hint').style.opacity=i===0?'1':'0';
+    if(s.querySelector('#poster'))drawPoster();
   }
   function togglePause(){paused=!paused;phone.classList.toggle('paused',paused);$('#pause').textContent=paused?'▶':'❚❚';
     if(paused){clearTimeout(timer);remaining-=Date.now()-started}else schedule(remaining)}
-  $('#next').onclick=()=>go(i+1); $('#prev').onclick=()=>go(i-1);
+  $('#next').onclick=()=>go(i+1);$('#prev').onclick=()=>go(i-1);
   $('#pause').onclick=e=>{e.stopPropagation();togglePause()};
   document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(i+1);else if(e.key==='ArrowLeft')go(i-1);else if(e.key===' '){e.preventDefault();togglePause()}});
 
-  /* share poster (drawn on canvas, 1080×1920) */
-  const SANS='Geist,"Helvetica Neue",Helvetica,Arial,sans-serif', MONO='"Geist Mono",Menlo,monospace', SERIF='"Instrument Serif",Georgia,serif';
+  /* ---------- share poster, drawn on canvas (1080×1920) ---------- */
+  const SANS='Geist,"Helvetica Neue",Helvetica,Arial,sans-serif', MONO='"Geist Mono",Menlo,monospace';
   const font=(w,s,f)=>`${w} ${s}px ${f}`;
   function fit(ctx,t,max,size,w,f){let s=size;ctx.font=font(w,s,f);while(ctx.measureText(t).width>max&&s>14){s-=2;ctx.font=font(w,s,f)}return s}
   function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
-  function glow(ctx,x,y,w,h,stops){ stops.forEach(([cx,cy,rad,rgb])=>{ const X=x+cx*w,Y=y+cy*h,R=rad*Math.max(w,h),g=ctx.createRadialGradient(X,Y,0,X,Y,R); g.addColorStop(0,`rgba(${rgb},1)`); g.addColorStop(1,`rgba(${rgb},0)`); ctx.fillStyle=g; ctx.fillRect(x,y,w,h); }); }
+  function blobs(ctx,x,y,w,h,list){list.forEach(([cx,cy,r,rgb])=>{for(let j=0;j<5;j++){const X=x+cx*w+(Math.random()-.5)*r*.5,Y=y+cy*h+(Math.random()-.5)*r*.5,R=r*(.6+Math.random()*.5),g=ctx.createRadialGradient(X,Y,0,X,Y,R);
+    g.addColorStop(0,`rgba(${rgb},.55)`);g.addColorStop(1,`rgba(${rgb},0)`);ctx.fillStyle=g;ctx.fillRect(x,y,w,h)}})}
   function grain(ctx,W,H,a){const im=ctx.getImageData(0,0,W,H),d=im.data;for(let p=0;p<d.length;p+=4){const n=(Math.random()-.5)*a;d[p]+=n;d[p+1]+=n;d[p+2]+=n}ctx.putImageData(im,0,0)}
+  function scan(ctx,x,y,w,h){ctx.fillStyle='rgba(0,0,0,.1)';for(let sy=y;sy<y+h;sy+=4)ctx.fillRect(x,sy,w,1.4)}
   let drawing=null;
-  function drawPoster(){ return drawing||(drawing=(async()=>{
-    try{ await Promise.race([Promise.all([document.fonts.load(font(700,100,'Geist')),document.fonts.load(font(500,40,'"Geist Mono"')),document.fonts.load('italic 40px "Instrument Serif"')]),new Promise(r=>setTimeout(r,1500))]); }catch(e){}
-    const c=$('#poster'), ctx=c.getContext('2d'), W=1080, H=1920, P=48, G=20, CW=W-2*P;
-    ctx.fillStyle='#070707'; ctx.fillRect(0,0,W,H);
+  function drawPoster(){return drawing||(drawing=(async()=>{
+    try{await Promise.race([Promise.all([document.fonts.load(font(700,100,'Geist')),document.fonts.load(font(500,40,'"Geist Mono"'))]),new Promise(r=>setTimeout(r,1500))])}catch(e){}
+    const c=$('#poster'),ctx=c.getContext('2d'),W=1080,H=1920,P=44,G=18,CW=W-2*P;
+    ctx.fillStyle='#080808';ctx.fillRect(0,0,W,H);
     const label=(t,x,y,col)=>{ctx.fillStyle=col;ctx.font=font(500,24,MONO);ctx.fillText(t.toUpperCase().split('').join(String.fromCharCode(8202)),x,y)};
-    // 1 header: electric blue glow
-    let y=P, h=540; ctx.save(); rr(ctx,P,y,CW,h,52); ctx.clip(); ctx.fillStyle='#121318'; ctx.fillRect(P,y,CW,h);
-    glow(ctx,P,y,CW,h,[[.5,1.3,1.0,'42,54,255'],[.5,1.2,.55,'141,147,255'],[.5,1.15,.3,'228,229,255']]); ctx.restore();
-    label(`Claude Wrapped · ${YEAR}`,P+44,y+76,'rgba(245,243,238,.75)');
-    ctx.fillStyle='#fff'; const ns=fit(ctx,NAME,CW-88,220,600,SANS); ctx.fillText(NAME,P+38,y+100+ns*.8);
-    ctx.font=font('italic 400',88,SERIF); ctx.fillStyle='#fff'; ctx.fillText('× Claude',P+46,y+h-62);
-    // 2 personality: orange/teal mesh
-    y+=h+G; h=320; ctx.save(); rr(ctx,P,y,CW,h,52); ctx.clip(); ctx.fillStyle='#121212'; ctx.fillRect(P,y,CW,h);
-    glow(ctx,P,y,CW,h,[[0,1,.85,'234,106,59'],[1,0,.8,'47,140,132']]); ctx.restore();
-    label('Personality',P+44,y+74,'rgba(255,255,255,.8)');
-    const pn=strip(D.personality?D.personality.name:''); ctx.fillStyle='#fff'; const ps=fit(ctx,pn,CW-88,108,700,SANS); ctx.fillText(pn,P+40,y+86+ps);
-    if(D.personality&&D.personality.blurb){fit(ctx,strip(D.personality.blurb),CW-88,46,'italic 400',SERIF);ctx.fillStyle='rgba(255,255,255,.92)';ctx.fillText(strip(D.personality.blurb),P+44,y+h-46)}
-    // 3 stat tiles
-    y+=h+G; const tiles=((D.share&&D.share.tiles)||[]).slice(0,4), tw=(CW-3*G)/4, th=240;
-    tiles.forEach((t,j)=>{ const x=P+j*(tw+G); rr(ctx,x,y,tw,th,40); ctx.fillStyle=j===0?'#e8291c':'#171717'; ctx.fill();
-      if(j){ctx.strokeStyle='rgba(255,255,255,.09)';ctx.lineWidth=2;ctx.stroke()}
-      ctx.fillStyle=j===0?'#0b0b0b':'#fff'; const vs=fit(ctx,strip(t.value),tw-50,92,700,SANS); ctx.fillText(strip(t.value),x+26,y+44+vs*.78);
-      ctx.fillStyle=j===0?'rgba(0,0,0,.72)':'rgba(245,243,238,.6)'; fit(ctx,strip(t.label),tw-50,27,500,SANS); ctx.fillText(strip(t.label),x+26,y+th-34); });
-    // 4 lists: light card
-    y+=th+G; h=460; rr(ctx,P,y,CW,h,52); ctx.fillStyle='#f2efe8'; ctx.fill();
-    const lists=[['Top prompts',(D.summary&&D.summary.prompts)||[]],['Top genres',(D.summary&&D.summary.genres)||[]]], cw=(CW-88-40)/2;
-    lists.forEach(([t,items],col)=>{ const x=P+44+col*(cw+40); label(t,x,y+74,'rgba(0,0,0,.5)');
-      items.slice(0,5).forEach((it,j)=>{ const ly=y+146+j*64; ctx.fillStyle='rgba(0,0,0,.35)'; ctx.font=font(500,24,MONO); ctx.fillText('0'+(j+1),x,ly);
-        ctx.fillStyle='#0b0b0b'; fit(ctx,strip(it),cw-60,44,600,SANS); ctx.fillText(strip(it),x+52,ly); }); });
-    // 5 footer: red with scanlines
-    y+=h+G; h=H-P-y; ctx.save(); rr(ctx,P,y,CW,h,52); ctx.clip(); ctx.fillStyle='#e8291c'; ctx.fillRect(P,y,CW,h);
-    ctx.fillStyle='rgba(0,0,0,.1)'; for(let sy=y;sy<y+h;sy+=4) ctx.fillRect(P,sy,CW,1.4); ctx.restore();
-    const tag=strip((D.share&&D.share.tagline)||''); ctx.fillStyle='#0b0b0b'; fit(ctx,tag,CW-88,60,'italic 400',SERIF); ctx.fillText(tag,P+44,y+92);
-    label('Made with Claude',P+44,y+h-40,'rgba(0,0,0,.6)');
-    grain(ctx,W,H,42);
-  })()); }
+    // 1 header: black card with textured blue blobs
+    let y=P,h=420;ctx.save();rr(ctx,P,y,CW,h,56);ctx.clip();ctx.fillStyle='#0e0e0e';ctx.fillRect(P,y,CW,h);
+    blobs(ctx,P,y,CW,h,[[.25,1.05,260,'42,54,255'],[.75,1.1,240,'90,99,255'],[.5,.95,140,'185,188,255']]);ctx.restore();
+    label(`Claude Wrapped · ${YEAR}`,P+44,y+72,'rgba(243,240,234,.7)');
+    ctx.fillStyle='#fff';const ns=fit(ctx,NAME,CW-88,200,700,SANS);ctx.fillText(NAME,P+38,y+110+ns*.75);
+    ctx.font=font(500,54,SANS);ctx.fillStyle='rgba(255,255,255,.9)';ctx.fillText('× Claude',P+44,y+h-50);
+    // 2 personality: red with scanlines
+    y+=h+G;h=230;ctx.save();rr(ctx,P,y,CW,h,56);ctx.clip();ctx.fillStyle='#e5261b';ctx.fillRect(P,y,CW,h);scan(ctx,P,y,CW,h);ctx.restore();
+    label('Personality',P+44,y+66,'rgba(0,0,0,.6)');
+    const pn=strip(D.personality?D.personality.name:'');ctx.fillStyle='#0b0b0b';fit(ctx,pn,CW-88,104,700,SANS);ctx.fillText(pn,P+40,y+170);
+    // 3 four stat tiles in solid colours
+    y+=h+G;const tiles=((D.share&&D.share.tiles)||[]).slice(0,4),tw=(CW-3*G)/4,th=230;
+    const tc=[['#ece7dc','#0b0b0b'],['#123b2e','#f4c2cd'],['#17286b','#ffffff'],['#f4c2cd','#2a0d16']];
+    tiles.forEach((t,j)=>{const x=P+j*(tw+G);rr(ctx,x,y,tw,th,40);ctx.fillStyle=tc[j][0];ctx.fill();
+      ctx.fillStyle=tc[j][1];const v=strip(fill(t.value));const vs=fit(ctx,v,tw-48,88,700,SANS);ctx.fillText(v,x+24,y+40+vs*.8);
+      ctx.globalAlpha=.75;fit(ctx,strip(t.label),tw-48,26,500,SANS);ctx.fillText(strip(t.label),x+24,y+th-32);ctx.globalAlpha=1});
+    // 4 heatmap card
+    y+=th+G;h=330;rr(ctx,P,y,CW,h,56);ctx.fillStyle='#161616';ctx.fill();
+    label('Chats per day',P+44,y+66,'rgba(243,240,234,.6)');
+    if(keys.length){const first=new Date(keys[0]+'T00:00:00Z'),last=new Date(keys[keys.length-1]+'T00:00:00Z');
+      const start=addD(first,-((first.getUTCDay()+6)%7)),weeks=Math.ceil((Math.round((last-start)/864e5)+1)/7);
+      const gap=6,cs=Math.min(Math.floor((h-130-6*gap)/7),Math.floor((560-(weeks-1)*gap)/weeks)),lv=['#262626','#1d4a39','#2c7656','#56a77d','#f4c2cd'];
+      for(let wk=0;wk<weeks;wk++)for(let dd=0;dd<7;dd++){const d=addD(start,wk*7+dd);if(d<first||d>last)continue;const n=A.days[iso(d)]||0,l=n===0?0:n<=2?1:n<=4?2:n<=6?3:4;
+        rr(ctx,P+44+wk*(cs+gap),y+96+dd*(cs+gap),cs,cs,6);ctx.fillStyle=lv[l];ctx.fill()}
+      const sx=P+44+weeks*(cs+gap)+30, st=[[S.busiestDate?fmt(S.busiestDate):'',`busiest day, ${S.busiestCount} chats`],[String(S.peakHour).padStart(2,'0')+':00','peak hour'],[String(S.late),'chats after midnight']];
+      st.forEach(([v,l],j)=>{const yy=y+120+j*72;ctx.fillStyle='#f4c2cd';fit(ctx,v,W-P-44-sx,40,700,SANS);ctx.fillText(v,sx,yy);ctx.fillStyle='rgba(243,240,234,.6)';fit(ctx,l,W-P-44-sx,22,500,SANS);ctx.fillText(l,sx,yy+28)})}
+    // 5 lists on paper
+    y+=h+G;h=380;rr(ctx,P,y,CW,h,56);ctx.fillStyle='#ece7dc';ctx.fill();
+    const lists=[['Top prompts',(D.summary&&D.summary.prompts)||[]],['Top genres',(D.summary&&D.summary.genres)||[]]],cw=(CW-88-40)/2;
+    lists.forEach(([t,items],col)=>{const x=P+44+col*(cw+40);label(t,x,y+66,'rgba(0,0,0,.5)');
+      items.slice(0,5).forEach((it,j)=>{const ly=y+128+j*58;ctx.fillStyle='rgba(0,0,0,.35)';ctx.font=font(500,22,MONO);ctx.fillText('0'+(j+1),x,ly);
+        ctx.fillStyle='#0b0b0b';fit(ctx,strip(it),cw-56,40,600,SANS);ctx.fillText(strip(it),x+50,ly)})});
+    // 6 footer
+    y+=h+G;h=H-P-y;rr(ctx,P,y,CW,h,56);ctx.fillStyle='#161616';ctx.fill();
+    const tag=strip((D.share&&D.share.tagline)||'');ctx.fillStyle='#f3f0ea';fit(ctx,tag,CW-88,44,600,SANS);ctx.fillText(tag,P+44,y+h/2+4);
+    label('Made with Claude',P+44,y+h-30,'rgba(243,240,234,.45)');
+    grain(ctx,W,H,38);
+  })())}
   function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1800)}
   const fname=`${NAME.toLowerCase().replace(/[^a-z0-9]+/g,'-')}-claude-wrapped-${YEAR}.png`;
-  const blob=async()=>{await drawPoster();return new Promise(r=>$('#poster').toBlob(r,'image/png'))};
-  const text=()=>[`${NAME} × Claude · Wrapped ${YEAR}`, D.personality?`Personality: ${strip(D.personality.name)}`:'',
-    D.numbers?`Conversations: ${D.numbers.hero.value}`:'', D.summary?`Top prompts: ${D.summary.prompts.join(', ')}`:'', D.summary?`Top genres: ${D.summary.genres.join(', ')}`:''].filter(Boolean).join('\n');
-  $('#dl').onclick=async e=>{e.stopPropagation();const b=await blob();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname;document.body.appendChild(a);a.click();a.remove();toast('Image saved')};
-  $('#share').onclick=async e=>{e.stopPropagation();try{const f=new File([await blob()],fname,{type:'image/png'});
+  const blobOut=async()=>{await drawPoster();return new Promise(r=>$('#poster').toBlob(r,'image/png'))};
+  const text=()=>[`${NAME} × Claude · Wrapped ${YEAR}`,D.personality?`Personality: ${strip(D.personality.name)}`:'',
+    S.total?`${S.total} conversations, ${S.activeDays} of ${S.span} days, ${S.streak}-day streak`:'',
+    D.summary?`Top prompts: ${D.summary.prompts.join(', ')}`:'',D.summary?`Top genres: ${D.summary.genres.join(', ')}`:''].filter(Boolean).join('\n');
+  $('#dl').onclick=async e=>{e.stopPropagation();const b=await blobOut();const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=fname;document.body.appendChild(a);a.click();a.remove();toast('Image saved')};
+  $('#share').onclick=async e=>{e.stopPropagation();try{const f=new File([await blobOut()],fname,{type:'image/png'});
     if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:`${NAME}'s Claude Wrapped`,text:text()});
     else if(navigator.share)await navigator.share({title:`${NAME}'s Claude Wrapped`,text:text()});
     else{$('#dl').click();toast('Saved instead')}}catch(err){}};

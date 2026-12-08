@@ -11,6 +11,7 @@ Look through my past conversations with you this year, using chat search and rec
 - `prompts`: the phrasings I actually use most, in my own words (typos included if that's funny).
 - `treatment`: an honest read of how I talk to you. Don't flatter me.
 - `rightMoment`: a time I corrected you and was right.
+- For `activity.days`, page through my chats with recent_chats and count chats per day by their last-updated date in my time zone. Fill `activity.hours` the same way.
 - Leave out health, money and other sensitive details. I might share this.
 - Output only the JSON.
 

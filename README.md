@@ -88,8 +88,11 @@ Every section is optional. If you leave one out, its slide is skipped. The full 
 | `observations` | Up to five cards (`title`, `body`) |
 | `timeline`, `places` | Month entries, plus a `list` of places and the `next` one |
 | `personality`, `summary`, `share`, `outro` | The poster and its tiles |
+| `reflect` | Optional official numbers from **Claude Reflect** (Settings → Wellbeing → Reflect), per month (`"YYYY-MM"`): `total`, `mostActiveDay`, `peakHour`, `daily` (one count per day, which replaces the estimated counts for that month) and `topics` (`label`, `pct`, `detail`). Adds a slide. |
 
 **Tones:** `red` · `paper` · `velvet` · `pink` · `navy` · `burg` · `black`
+
+**Using Claude Reflect:** Reflect has no export, so copy the numbers in by hand. The table view (the grid icon next to the chart) shows the exact count for each day.
 
 **Computed values** can go in any string: `{total}`, `{activeDays}`, `{span}`, `{streak}`, `{busiestCount}`, `{peakHour}`, `{late}`.
 

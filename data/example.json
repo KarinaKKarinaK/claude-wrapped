@@ -279,7 +279,8 @@
   "items": [
    {
     "value": "4",
-    "label": "cities",
+    "label": "cities we planned trips to",
+    "sub": "Lisbon to Copenhagen",
     "w": 4,
     "h": 3,
     "tone": "velvet"
@@ -294,16 +295,37 @@
    {
     "value": "16",
     "label": "weeks of marathon training",
-    "w": 3,
+    "w": 2,
     "h": 2,
+    "tone": "red"
+   },
+   {
+    "value": "212",
+    "label": "stack traces pasted",
+    "w": 4,
+    "h": 2,
+    "tone": "paper"
+   },
+   {
+    "value": "7",
+    "label": "job interviews prepped",
+    "w": 3,
+    "h": 3,
     "tone": "navy"
    },
    {
     "value": "1",
-    "label": "thesis",
+    "label": "thesis, finally submitted",
     "w": 3,
+    "h": 3,
+    "tone": "burg"
+   },
+   {
+    "value": "40",
+    "label": "recipes from whatever was in the fridge",
+    "w": 6,
     "h": 2,
-    "tone": "red"
+    "tone": "black"
    }
   ]
  },
@@ -354,7 +376,8 @@
   ],
   "languages": [
    "English",
-   "German"
+   "German",
+   "Spanish"
   ]
  },
  "treatment": {
@@ -390,29 +413,45 @@
  "observations": [
   {
    "title": "You debug by talking.",
-   "body": "Half your fixes came mid-explanation."
+   "body": "Half your fixes arrived while you were still explaining the bug."
   },
   {
    "title": "You finish things.",
-   "body": "Thesis, marathon, portfolio. Shipped."
+   "body": "Thesis, marathon, portfolio. All shipped."
   },
   {
-   "title": "You cook from the fridge.",
-   "body": "Photo first, recipe second."
+   "title": "You cook backwards.",
+   "body": "Fridge photo first, recipe second."
+  },
+  {
+   "title": "You ask why, not just how.",
+   "body": "Most fixes ended with a question about the cause."
+  },
+  {
+   "title": "You write better at night.",
+   "body": "Your clearest drafts came after 22:00. Your messiest code did too."
   }
  ],
  "timeline": [
   {
    "month": "Jan",
-   "text": "Thesis approved"
+   "text": "Thesis proposal approved"
+  },
+  {
+   "month": "Mar",
+   "text": "First half marathon"
   },
   {
    "month": "May",
-   "text": "Thesis submitted"
+   "text": "Thesis submitted, two hours early"
+  },
+  {
+   "month": "Aug",
+   "text": "Portfolio rebuilt, again"
   },
   {
    "month": "Oct",
-   "text": "Sub-4 marathon"
+   "text": "Sub-4 marathon in Berlin"
   },
   {
    "month": "Dec",
@@ -424,7 +463,10 @@
    "Lisbon",
    "Porto",
    "Berlin",
-   "Copenhagen"
+   "Copenhagen",
+   "Utrecht",
+   "Ghent",
+   "Bologna"
   ],
   "next": "Tokyo"
  },
@@ -433,7 +475,8 @@
   "blurb": "You poke at things until they make sense.",
   "traits": [
    "3 projects",
-   "2 languages"
+   "2 languages",
+   "1 thesis"
   ]
  },
  "summary": {
@@ -467,7 +510,7 @@
     "label": "day streak"
    },
    {
-    "value": "4",
+    "value": "7",
     "label": "cities"
    }
   ],

@@ -60,7 +60,7 @@ python3 scripts/build.py data/example.json   # writes out/example.html
 open out/example.html                        # or double-click it
 ```
 
-Python 3 is all you need. There's nothing to install.
+Python 3.8 or newer is all you need. There's nothing to install.
 
 ## Make your own
 

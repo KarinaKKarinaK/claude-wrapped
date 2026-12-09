@@ -8,6 +8,8 @@
 Claude reads your chat history and fills in a data file, and one Python command turns that into a single HTML page.<br>
 It's a story you tap through, with a share card at the end.
 
+[Quick start](#quick-start) · [Make your own](#make-your-own) · [Example data](data/example.json) · [Prompt](PROMPT.md) · [Data format](#data-format)
+
 [![License: MIT](https://img.shields.io/badge/license-MIT-e5261b?style=flat-square)](LICENSE)
 ![Python 3](https://img.shields.io/badge/python-3.8%2B-17286b?style=flat-square)
 ![No dependencies](https://img.shields.io/badge/dependencies-none-123b2e?style=flat-square)
